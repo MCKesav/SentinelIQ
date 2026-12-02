@@ -1,0 +1,63 @@
+{
+  "timestamp_utc": "2026-12-02T16:56:10.670Z",
+  "status": "ACTUAL",
+  "replay_states": [
+    "COMPLETE",
+    "RUNNING"
+  ],
+  "state": "COMPLETE",
+  "mode": "LIVE_VLM",
+  "indexed": 664,
+  "analyzed": 5,
+  "counts": {
+    "DERIVED": 659,
+    "VLM": 5
+  },
+  "samples": [
+    {
+      "frame_id": 1,
+      "offset_ms": 0,
+      "caption": "A grassy field with a white building in the background.",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_mode": "LIVE_VLM",
+      "quality": 0.8
+    },
+    {
+      "frame_id": 141,
+      "offset_ms": 7000,
+      "caption": "A house with a lake in the background",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_mode": "LIVE_VLM",
+      "quality": 0.8
+    },
+    {
+      "frame_id": 281,
+      "offset_ms": 14000,
+      "caption": "an aerial view of a house on the shore of a lake",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_mode": "LIVE_VLM",
+      "quality": 0.8
+    },
+    {
+      "frame_id": 421,
+      "offset_ms": 21000,
+      "caption": "A person is seen standing in front of a house on a foggy day. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by a large amount of fog, which obscures the view of the person and the house. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded,",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_mode": "LIVE_VLM",
+      "quality": 0.3
+    },
+    {
+      "frame_id": 561,
+      "offset_ms": 28000,
+      "caption": "A vehicle is obstructed by a fire in a wooded area. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground.  `",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_mode": "LIVE_VLM",
+      "quality": 0.3
+    }
+  ],
+  "model_sha256": "159de7db92a9f5817c05ed2527fc7ca223939e7cca06589051fc34d5dca1cffa",
+  "projector_sha256": "05d5751132244a6ebd64cba9b34898c0d874b2cb78159d758e1d4da3aad91581",
+  "runtime_version": "version: 1.1.0-dev (build 12925, commit 58bd04a05)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_before_bytes": 7450034176
+}

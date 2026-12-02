@@ -1,0 +1,13 @@
+{
+  "status": "ACTUAL",
+  "reviewer": "Codex visual inspection; candidate review pending",
+  "media": "Drone flight over park.webm",
+  "method": "Inspected the five decoded frames as a contact sheet. An acceptable caption identifies the main visible scene without adding a material unsupported security detail. This is a single-reviewer scene-level check.",
+  "labels": [
+    {"frame_number": 0, "scene": "Grass, a picnic table and partial background buildings", "caption_acceptable": true, "note": "Correct main scene in broad terms."},
+    {"frame_number": 140, "scene": "Shoreline building, lawn and water", "caption_acceptable": true, "note": "Captured building and water; body of water type is not verified."},
+    {"frame_number": 280, "scene": "Aerial shoreline view of a building beside water", "caption_acceptable": true, "note": "Captured building and water; body of water type is not verified."},
+    {"frame_number": 420, "scene": "Strong motion blur over shoreline, building and water", "caption_acceptable": false, "note": "Person, hat and fog are unsupported; repetitive caption."},
+    {"frame_number": 560, "scene": "Strongly blurred trees and ground", "caption_acceptable": false, "note": "Fire and vehicle obstruction are unsupported; repetitive caption."}
+  ]
+}

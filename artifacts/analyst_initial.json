@@ -1,0 +1,89 @@
+{
+  "status": "ACTUAL",
+  "timestamp_utc": "2026-12-02T16:41:20.767Z",
+  "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+  "retrieval_provenance": "SIMULATED",
+  "model_sha256": "159de7db92a9f5817c05ed2527fc7ca223939e7cca06589051fc34d5dca1cffa",
+  "projector_sha256": "05d5751132244a6ebd64cba9b34898c0d874b2cb78159d758e1d4da3aad91581",
+  "runtime_version": "version: 1.1.0-dev (build 12925, commit 58bd04a05)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_before_bytes": 7251189760,
+  "cases": [
+    {
+      "question": "Summarize this patrol",
+      "expected_tool": "summarize_mission",
+      "expected_tool_called": true,
+      "elapsed_ms": 577.9420000035316,
+      "answer": "Patrol patrol-a indexed 12 frames, with 12 analyzed, 3 event episodes and 2 alerts.",
+      "mode": "LLM_ROUTED_LANGCHAIN",
+      "evidence_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "context": {
+        "mission_id": "patrol-a",
+        "category": "smoke",
+        "event_id": 1234567890
+      },
+      "claims": [],
+      "tools": [
+        "summarize_mission"
+      ]
+    },
+    {
+      "question": "Show the current status of truck at garage",
+      "expected_tool": "get_zone_state",
+      "expected_tool_called": false,
+      "elapsed_ms": 303.50340000586584,
+      "answer": "I need a mission for a patrol summary or a zone and category for a property-state question.",
+      "mode": "LLM_ROUTED_LANGCHAIN",
+      "evidence_ids": [],
+      "context": {
+        "mission_id": "patrol-a",
+        "category": "vehicle",
+        "event_id": 1
+      },
+      "claims": [],
+      "tools": []
+    },
+    {
+      "question": "Show the frames of the truck in the garage",
+      "expected_tool": "search_frames",
+      "expected_tool_called": false,
+      "elapsed_ms": 309.4031999935396,
+      "answer": "I need a mission for a patrol summary or a zone and category for a property-state question.",
+      "mode": "LLM_ROUTED_LANGCHAIN",
+      "evidence_ids": [],
+      "context": {
+        "mission_id": "patrol-a",
+        "category": "fire",
+        "event_id": 1
+      },
+      "claims": [],
+      "tools": []
+    },
+    {
+      "question": "What should I do next?",
+      "expected_tool": "summarize_mission",
+      "expected_tool_called": false,
+      "elapsed_ms": 365.3851000126451,
+      "answer": "I need a mission for a patrol summary or a zone and category for a property-state question.",
+      "mode": "LLM_ROUTED_LANGCHAIN",
+      "evidence_ids": [],
+      "context": {
+        "mission_id": "patrol-a",
+        "category": "fire"
+      },
+      "claims": [],
+      "tools": []
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+﻿Chrome desktop 1440x900 and narrow 390x844, replay clock, alerts, Q&A, search, cached video and summary: PASS
+Observed page request origins: http://127.0.0.1:18030

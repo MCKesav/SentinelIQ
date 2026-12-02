@@ -1,0 +1,29 @@
+{
+  "label_basis": "Independently authored synthetic scenario expectations. State concerns the specified zone and category. A supported claim requires sufficient comparable indexed evidence. Episodes count adequate contiguous captures without assuming identity. Candidate review is pending.",
+  "fields": ["state", "claim_status", "event_count", "alert_rules"],
+  "labels": {
+    "single_positive": ["PRESENT", "SUPPORTED", 1, []],
+    "clear_negative": ["NOT_DETECTED", "SUPPORTED", 1, []],
+    "blurry_view": ["UNKNOWN", "INSUFFICIENT", 1, []],
+    "view_shift": ["UNKNOWN", "INSUFFICIENT", 1, []],
+    "dark_view": ["UNKNOWN", "INSUFFICIENT", 1, []],
+    "late_telemetry": ["UNKNOWN", "INSUFFICIENT", 0, []],
+    "opposing_reports": ["CONFLICTING", "INSUFFICIENT", 1, []],
+    "expired_memory": ["STALE", "INSUFFICIENT", 1, []],
+    "followup_patrol": ["NOT_DETECTED", "SUPPORTED", 1, []],
+    "mixed_sources": ["PRESENT", "INSUFFICIENT", 1, []],
+    "wrong_zone": ["PRESENT", "INSUFFICIENT", 1, []],
+    "missing_evidence": ["PRESENT", "INSUFFICIENT", 1, []],
+    "gate_dwell": ["PRESENT", "SUPPORTED", 1, ["GATE_DWELL"]],
+    "gate_missing_frame": ["PRESENT", "INSUFFICIENT", 2, []],
+    "gate_omitted_unknown": ["PRESENT", "INSUFFICIENT", 2, []],
+    "gate_daytime": ["PRESENT", "SUPPORTED", 1, []],
+    "obstruction_confirmed": ["PRESENT", "SUPPORTED", 1, ["OBSTRUCTION"]],
+    "obstruction_quality_gap": ["PRESENT", "INSUFFICIENT", 2, []],
+    "retransmitted_capture": ["PRESENT", "INSUFFICIENT", 1, []],
+    "view_change_during_episode": ["PRESENT", "INSUFFICIENT", 2, []],
+    "gate_time_gap_split": ["PRESENT", "INSUFFICIENT", 2, []],
+    "contradicted_presence": ["NOT_DETECTED", "CONTRADICTED", 0, []],
+    "conflicting_different_views": ["UNKNOWN", "INSUFFICIENT", 1, []]
+  }
+}

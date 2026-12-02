@@ -1,0 +1,33 @@
+{
+  "timezone": "Asia/Kolkata",
+  "start_utc": "2026-10-10T19:00:00Z",
+  "default_zone": "garage",
+  "default_category": "truck",
+  "default_viewpoint": "north",
+  "sample_fields": ["source_seconds", "frame_number", "state", "quality", "viewpoint", "zone", "source_kind", "mission_suffix"],
+  "cases": [
+    {"id": "single_positive", "description": "One clear garage detection", "samples": [[0, 0, "PRESENT", 0.91]], "claim": {"kind": "presence", "evidence_ids": [1]}},
+    {"id": "clear_negative", "description": "Comparable clear follow-up reports a non-detection", "samples": [[0, 0, "PRESENT", 0.93], [10, 1, "NOT_DETECTED", 0.87]], "claim": {"kind": "absence", "evidence_ids": [2]}},
+    {"id": "blurry_view", "description": "Blur invalidates a detector negative and leaves the previous confirmation intact", "samples": [[0, 0, "PRESENT", 0.93], [10, 1, "NOT_DETECTED", 0.28]], "claim": {"kind": "absence", "evidence_ids": [2]}},
+    {"id": "view_shift", "description": "A side view omits the previously covered area", "samples": [[0, 0, "PRESENT", 0.90], [10, 1, "NOT_DETECTED", 0.94, "side"]], "claim": {"kind": "change", "evidence_ids": [1, 2]}},
+    {"id": "dark_view", "description": "The image is too dark for a decisive classification", "samples": [[0, 0, "PRESENT", 0.86], [10, 1, "UNKNOWN", 0.18]], "claim": {"kind": "absence", "evidence_ids": [2]}},
+    {"id": "late_telemetry", "description": "Detector result has no valid property-zone association", "samples": [[0, 0, "PRESENT", 0.99, "north", null]], "claim": {"kind": "presence", "evidence_ids": [1]}},
+    {"id": "opposing_reports", "description": "Two comparable decisive frames disagree within five seconds", "samples": [[0, 0, "PRESENT", 0.94], [2, 1, "NOT_DETECTED", 0.95]], "claim": {"kind": "absence", "evidence_ids": [2]}},
+    {"id": "expired_memory", "description": "A sound historical capture is older than the current-state TTL", "as_of_seconds": 90000, "samples": [[0, 0, "PRESENT", 0.92]], "claim": {"kind": "presence", "start_seconds": 90000, "end_seconds": 90000, "evidence_ids": [1]}},
+    {"id": "followup_patrol", "description": "Comparable explicit positive and negative detections across patrols", "samples": [[0, 0, "PRESENT", 0.93], [3600, 0, "NOT_DETECTED", 0.93, "north", "garage", "SIMULATED", "revisit"]], "claim": {"kind": "change", "evidence_ids": [1, 2]}},
+    {"id": "mixed_sources", "description": "A fixture and hypothetical model report cannot establish a comparable patrol change", "samples": [[0, 0, "NOT_DETECTED", 0.93], [60, 0, "PRESENT", 0.84, "north", "garage", "VLM", "other"]], "claim": {"kind": "change", "evidence_ids": [1, 2]}},
+    {"id": "wrong_zone", "description": "A genuine citation answers a different property zone", "samples": [[0, 0, "PRESENT", 0.93]], "claim": {"kind": "presence", "zone": "gate", "evidence_ids": [1]}},
+    {"id": "missing_evidence", "description": "Citation refers to a nonexistent observation", "samples": [[0, 0, "PRESENT", 0.93]], "claim": {"kind": "presence", "evidence_ids": [99]}},
+    {"id": "gate_dwell", "description": "Four uninterrupted gate captures in the local overnight review window", "zone": "gate", "category": "person", "samples": [[0, 0, "PRESENT", 0.92], [10, 1, "PRESENT", 0.94], [20, 2, "PRESENT", 0.95], [30, 3, "PRESENT", 0.94]], "claim": {"kind": "duration", "min_seconds": 30, "evidence_ids": [1, 2, 3, 4]}},
+    {"id": "gate_missing_frame", "description": "A capture index gap interrupts an apparent 30-second gate stay", "zone": "gate", "category": "person", "samples": [[0, 0, "PRESENT", 0.94], [10, 1, "PRESENT", 0.94], [20, 3, "PRESENT", 0.94], [30, 4, "PRESENT", 0.94]], "claim": {"kind": "duration", "min_seconds": 30, "evidence_ids": [1, 2, 3, 4]}},
+    {"id": "gate_omitted_unknown", "description": "A proposed duration bypasses an unjudgeable intervening frame", "zone": "gate", "category": "person", "samples": [[0, 0, "PRESENT", 0.92], [8, 1, "PRESENT", 0.92], [12, 2, "UNKNOWN", 0.3], [18, 3, "PRESENT", 0.94], [24, 4, "PRESENT", 0.93], [30, 5, "PRESENT", 0.92]], "claim": {"kind": "duration", "min_seconds": 30, "evidence_ids": [1, 2, 4, 5, 6]}},
+    {"id": "gate_daytime", "description": "Continuous gate activity outside the overnight review window", "start_utc": "2026-10-10T07:00:00Z", "zone": "gate", "category": "person", "samples": [[0, 0, "PRESENT", 0.92], [10, 1, "PRESENT", 0.92], [20, 2, "PRESENT", 0.92], [30, 3, "PRESENT", 0.92]], "claim": {"kind": "duration", "min_seconds": 30, "evidence_ids": [1, 2, 3, 4]}},
+    {"id": "obstruction_confirmed", "description": "Three comparable driveway frames contain an obstruction", "zone": "driveway", "category": "obstruction", "samples": [[0, 0, "PRESENT", 0.93], [5, 1, "PRESENT", 0.94], [10, 2, "PRESENT", 0.96]], "claim": {"kind": "presence", "evidence_ids": [1, 2]}},
+    {"id": "obstruction_quality_gap", "description": "A weak middle frame cannot confirm the otherwise visible object", "zone": "driveway", "category": "obstruction", "samples": [[0, 0, "PRESENT", 0.95], [5, 1, "PRESENT", 0.40], [10, 2, "PRESENT", 0.94]], "claim": {"kind": "duration", "min_seconds": 10, "evidence_ids": [1, 2, 3]}},
+    {"id": "retransmitted_capture", "description": "Two transport records refer to the same driveway frame", "zone": "driveway", "category": "obstruction", "samples": [[0, 0, "PRESENT", 0.92], [0, 0, "PRESENT", 0.92]], "claim": {"kind": "duration", "min_seconds": 1, "evidence_ids": [1, 2]}},
+    {"id": "view_change_during_episode", "description": "A positive scene continues visually in a different camera view", "samples": [[0, 0, "PRESENT", 0.93], [8, 1, "PRESENT", 0.93, "side"]], "claim": {"kind": "duration", "min_seconds": 8, "evidence_ids": [1, 2]}},
+    {"id": "gate_time_gap_split", "description": "Consecutive frame numbers with a 15-second gap exceed the continuity bound", "zone": "gate", "category": "person", "samples": [[0, 0, "PRESENT", 0.93], [10, 1, "PRESENT", 0.93], [25, 2, "PRESENT", 0.93], [35, 3, "PRESENT", 0.93]], "claim": {"kind": "duration", "min_seconds": 30, "evidence_ids": [1, 2, 3, 4]}},
+    {"id": "contradicted_presence", "description": "A presence claim cites an adequate non-detection observation", "samples": [[0, 0, "NOT_DETECTED", 0.91]], "claim": {"kind": "presence", "evidence_ids": [1]}},
+    {"id": "conflicting_different_views", "description": "Opposing reports from different viewpoints within five seconds remain unknown", "samples": [[0, 0, "PRESENT", 0.92, "north"], [2, 1, "NOT_DETECTED", 0.93, "side"]], "claim": {"kind": "absence", "evidence_ids": [2]}}
+  ]
+}

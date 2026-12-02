@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SentinelIQ | Patrol console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/console.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to patrol console</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><strong>SentinelIQ</strong><span>Patrol console</span></div>
+      <nav aria-label="Console sections">
+        <a href="#patrol">Patrol</a><a href="#observations">Observations</a><a href="#analyst">Analyst</a><a href="#evaluation">Evaluation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <div class="page-heading" id="patrol">
+      <div>
+        <h1>Patrol overview</h1>
+        <p id="replay-state" class="meta" role="status">Loading replay status…</p>
+      </div>
+      <form id="replay-form" class="toolbar" aria-label="Patrol replay controls">
+        <label>Patrol source <select id="fixture" required disabled><option value="">Loading sources…</option></select></label>
+        <label>Replay speed <select id="speed"><option value="1">1×</option><option value="5">5×</option><option value="10" selected>10×</option><option value="25">25×</option></select></label>
+        <button type="submit" class="primary" id="start" disabled>Start replay</button>
+        <button type="button" id="stop" disabled>Stop</button>
+      </form>
+    </div>
+    <p id="replay-error" class="notice error" role="alert" hidden></p>
+
+    <div class="operations-grid">
+      <div class="column">
+        <section class="panel" aria-labelledby="playback-title">
+          <div class="panel-heading"><h2 id="playback-title" tabindex="-1">Patrol playback</h2><span id="mode" class="state">Waiting for data</span></div>
+          <div class="panel-body">
+            <div class="viewer">
+              <video id="video" controls playsinline preload="metadata" hidden></video>
+              <div id="frame-card" class="frame-card">
+                <span id="frame-position" class="frame-kicker">Frame viewer</span>
+                <p id="caption">Start a replay or open an indexed frame to view its observation.</p>
+                <span id="frame-provenance" class="meta"></span>
+              </div>
+            </div>
+            <p id="video-error" class="notice error" role="alert" hidden></p>
+            <div class="timeline">
+              <label class="meta" for="timeline">Recent indexed frames</label>
+              <input type="range" id="timeline" min="0" max="0" value="0" disabled>
+              <button id="follow" type="button" disabled>Follow latest</button>
+            </div>
+            <dl id="telemetry" class="telemetry" aria-label="Frame telemetry"></dl>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="events-title">
+          <div class="panel-heading"><h2 id="events-title">Event log</h2><span id="event-count" class="meta"></span></div>
+          <div id="events" class="panel-content"><p class="empty">Loading events…</p></div>
+        </section>
+      </div>
+
+      <div class="column">
+        <section class="panel" aria-labelledby="incidents-title">
+          <div class="panel-heading"><h2 id="incidents-title">Incident queue</h2><span id="alert-count" class="meta"></span></div>
+          <div id="alerts" class="panel-content"><p class="empty">Loading alerts…</p></div>
+        </section>
+        <section class="panel" aria-labelledby="memory-title">
+          <div class="panel-heading">
+            <div><h2 id="memory-title">Replay-time property memory</h2><p id="memory-clock" class="meta">Latest indexed source time</p></div>
+          </div>
+          <form id="memory-form" class="panel-body toolbar" aria-label="Inspect property memory at time">
+            <label>As of (UTC) <input id="as-of" type="datetime-local" step="1"></label>
+            <button type="submit">Apply time</button>
+            <button type="reset">Use latest source time</button>
+          </form>
+          <p id="memory-error" class="notice error" role="alert" hidden></p>
+          <div id="zones" class="panel-content"><p class="empty">Loading zone states…</p></div>
+        </section>
+      </div>
+    </div>
+
+    <section id="observations" class="panel" aria-labelledby="observations-title">
+      <div class="panel-heading"><h2 id="observations-title">Indexed observations</h2><span id="results-count" class="meta" role="status"></span></div>
+      <form id="search-form" class="panel-body filters" aria-label="Filter indexed observations">
+        <label>Mission <select name="mission_id"><option value="">All missions</option></select></label>
+        <label>Zone <input name="zone" type="text" maxlength="80" placeholder="e.g. garage"></label>
+        <label>Object category <input name="category" type="text" maxlength="80" placeholder="e.g. truck"></label>
+        <label>From (UTC) <input name="start_utc" type="datetime-local" step="1"></label>
+        <label>To (UTC) <input name="end_utc" type="datetime-local" step="1"></label>
+        <div class="filter-actions"><button type="submit" class="primary">Search</button><button type="reset">Clear</button></div>
+      </form>
+      <div id="evidence-filter" class="evidence-filter" hidden>
+        <span id="evidence-filter-label"></span><button id="clear-evidence" type="button">Clear evidence view</button>
+      </div>
+      <p id="search-error" class="notice error" role="alert" hidden></p>
+      <div id="frames" class="panel-content"><p class="empty">Loading observations…</p></div>
+      <div id="pagination" class="pagination" hidden>
+        <button id="previous-page" type="button">Previous</button><span id="page-position" class="meta"></span><button id="next-page" type="button">Next</button>
+      </div>
+    </section>
+
+    <div class="support-grid">
+      <section id="analyst" class="panel" aria-labelledby="analyst-title">
+        <div class="panel-heading"><h2 id="analyst-title">Patrol analyst</h2><span id="analyst-mode" class="state" hidden></span></div>
+        <div class="panel-body">
+          <div id="conversation" class="conversation" aria-live="polite"></div>
+          <form id="ask-form" class="ask-form">
+            <label>Mission scope <select id="ask-mission"><option value="">All missions</option></select></label>
+            <label for="question">Ask about a patrol, zone, or incident</label>
+            <input id="question" name="question" type="text" maxlength="500" placeholder="Was a truck observed at the garage?" required>
+            <div class="filter-actions"><button id="ask" type="submit" class="primary">Ask</button><button id="reset-context" type="button" disabled>Clear conversation</button></div>
+          </form>
+          <p id="ask-error" class="notice error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="summary-title">
+        <div class="panel-heading"><h2 id="summary-title">Patrol summary</h2></div>
+        <div class="panel-body">
+          <form id="summary-form" class="toolbar">
+            <label>Mission <select id="summary-mission" required><option value="">Select a mission</option></select></label>
+            <button id="summarize" type="submit" disabled>Load summary</button>
+          </form>
+          <div id="summary" class="summary" aria-live="polite"><p class="empty">Select an indexed patrol to load its summary.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="evaluation" class="panel" aria-labelledby="evaluation-title">
+      <div class="panel-heading"><h2 id="evaluation-title">PatrolBench evaluation</h2><span id="benchmark-status" class="meta"></span></div>
+      <div id="benchmarks" class="panel-content"><p class="empty">Checking for benchmark results…</p></div>
+    </section>
+  </main>
+</body>
+</html>

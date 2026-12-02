@@ -1,0 +1,35 @@
+{
+  "timezone": "Asia/Kolkata",
+  "zones": {"garage": ["truck"], "gate": ["person"], "driveway": ["obstruction"]},
+  "patrols": [
+    {
+      "id": "patrol-a", "label": "A · Truck and overnight gate activity", "start_utc": "2026-11-29T19:00:00Z",
+      "frames": [
+        [0, "garage", 90, "A blue truck is visible in the garage approach.", "truck", "PRESENT", 0.95, "blue"],
+        [10000, "garage", -150, "The blue truck is still visible.", "truck", "PRESENT", 0.94, "blue"],
+        [20000, "garage", 0, "The blue truck remains in the garage view.", "truck", "PRESENT", 0.92, "blue"],
+        [30000, "garage", 0, "A fourth view shows a blue truck.", "truck", "PRESENT", 0.91, "blue"],
+        [40000, "gate", 0, "An anonymous person is visible in the gate zone.", "person", "PRESENT", 0.94],
+        [50000, "gate", 0, "A person is visible in the same gate view.", "person", "PRESENT", 0.94],
+        [60000, "gate", 0, "The gate scene continues to show a person.", "person", "PRESENT", 0.94],
+        [70000, "gate", 0, "A person is visible at the gate after 30 seconds of continuous scene evidence.", "person", "PRESENT", 0.94],
+        [80000, "driveway", 0, "A crate is blocking the driveway.", "obstruction", "PRESENT", 0.95],
+        [90000, "driveway", 0, "A crate is still blocking the driveway.", "obstruction", "PRESENT", 0.95],
+        [100000, "gate", 1200, "Person-like subject, but telemetry arrived outside tolerance.", "person", "PRESENT", 0.88],
+        [110000, "gate", null, "Camera frame with missing telemetry.", "person", "UNKNOWN", 0.8]
+      ]
+    },
+    {
+      "id": "patrol-b", "label": "B · Garage obscured", "start_utc": "2026-11-30T16:00:00Z",
+      "frames": [[0, "garage", 0, "Glare and blur obscure the garage approach.", "truck", "UNKNOWN", 0.25]]
+    },
+    {
+      "id": "patrol-c", "label": "C · Garage visible, truck not detected", "start_utc": "2026-11-30T17:00:00Z",
+      "frames": [[0, "garage", 0, "Comparable clear view of the garage approach. No truck detected.", "truck", "NOT_DETECTED", 0.96]]
+    },
+    {
+      "id": "patrol-d", "label": "D · Truck observed again", "start_utc": "2026-11-30T18:00:00Z",
+      "frames": [[0, "garage", 0, "A blue truck is visible in the garage approach.", "truck", "PRESENT", 0.92, "blue"]]
+    }
+  ]
+}

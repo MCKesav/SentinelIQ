@@ -1,0 +1,109 @@
+{
+  "status": "ACTUAL",
+  "timestamp_utc": "2026-12-02T16:40:01.610Z",
+  "media": "drone-park.webm",
+  "source": "Wikimedia Commons / Drone flight over park.webm / ThePlatypusofDoom / CC BY-SA 4.0",
+  "media_sha256": "3662caa3eba91332d39cfda5e56c362b653fe1d5ae71f7f0bc3037d32de04686",
+  "model_sha256": "159de7db92a9f5817c05ed2527fc7ca223939e7cca06589051fc34d5dca1cffa",
+  "projector_sha256": "05d5751132244a6ebd64cba9b34898c0d874b2cb78159d758e1d4da3aad91581",
+  "runtime_version": "version: 1.1.0-dev (build 12925, commit 58bd04a05)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_before_bytes": 7236071424,
+  "elapsed_ms": 71485.00000000058,
+  "samples": [
+    {
+      "caption": "A grassy field with a white building in the background.",
+      "observations": [
+        {
+          "category": "vehicle",
+          "state": "UNKNOWN",
+          "attributes": {
+            "color": "white"
+          }
+        }
+      ],
+      "analysis_status": "ANALYZED",
+      "source_kind": "VLM",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_ms": 11339.383900005487,
+      "raw_output": "{\n\n\"caption\": \"A grassy field with a white building in the background.\",\n\n\"observations\": [\n\n{\n\n\"category\": \"vehicle\",\n\n\"state\": \"UNKNOWN\",\n\n\"attributes\": {\n\n\"color\": \"white\"\n\n}\n\n}\n\n]\n\n}",
+      "frame_number": 0,
+      "offset_ms": 0,
+      "image_width": 1280,
+      "image_height": 720,
+      "available_ram_bytes": 6764232704
+    },
+    {
+      "caption": "A house with a lake in the background",
+      "observations": [
+        {
+          "category": "vehicle",
+          "state": "UNKNOWN",
+          "attributes": {
+            "color": "red"
+          }
+        }
+      ],
+      "analysis_status": "ANALYZED",
+      "source_kind": "VLM",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_ms": 12039.016900002025,
+      "raw_output": "{\n\n\"caption\": \"A house with a lake in the background\",\n\n\"observations\": [\n\n{\n\n\"category\": \"vehicle\",\n\n\"state\": \"UNKNOWN\",\n\n\"attributes\": {\n\n\"color\": \"red\"\n\n}\n\n}\n\n]\n\n}",
+      "frame_number": 140,
+      "offset_ms": 7000,
+      "image_width": 1280,
+      "image_height": 720,
+      "available_ram_bytes": 6718242816
+    },
+    {
+      "caption": "an aerial view of a house on the shore of a lake",
+      "observations": [
+        {
+          "category": "vehicle",
+          "state": "UNKNOWN",
+          "attributes": {
+            "color": "gray"
+          }
+        }
+      ],
+      "analysis_status": "ANALYZED",
+      "source_kind": "VLM",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_ms": 14034.715100002359,
+      "raw_output": "{\n\n\"caption\": \"an aerial view of a house on the shore of a lake\",\n\n\"observations\": [\n\n{\n\n\"category\": \"vehicle\",\n\n\"state\": \"UNKNOWN\",\n\n\"attributes\": {\n\n\"color\": \"gray\"\n\n}\n\n}\n\n]\n\n}",
+      "frame_number": 280,
+      "offset_ms": 14000,
+      "image_width": 1280,
+      "image_height": 720,
+      "available_ram_bytes": 6682472448
+    },
+    {
+      "caption": "A person is seen standing in front of a house on a foggy day. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by a large amount of fog, which obscures the view of the person and the house. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded,",
+      "observations": [],
+      "analysis_status": "ANALYZED",
+      "source_kind": "VLM",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_ms": 14833.052700007102,
+      "raw_output": "{\n\n\"caption\": \"A person is seen standing in front of a house on a foggy day. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by a large amount of fog, which obscures the view of the person and the house. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded by trees and appears to be surrounded by a thick layer of fog. The person is wearing a hat and appears to be looking at something off-screen. The house is surrounded,\",\"observations\": [\n\n]\n\n}",
+      "frame_number": 420,
+      "offset_ms": 21000,
+      "image_width": 1280,
+      "image_height": 720,
+      "available_ram_bytes": 6660018176
+    },
+    {
+      "caption": "A vehicle is obstructed by a fire in a wooded area. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground.  `",
+      "observations": [],
+      "analysis_status": "ANALYZED",
+      "source_kind": "VLM",
+      "model_id": "SmolVLM2-256M-Video-Instruct-Q4_K_M",
+      "inference_ms": 15859.60260000138,
+      "raw_output": "{\n\n\"caption\": \"A vehicle is obstructed by a fire in a wooded area. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the background. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground. The fire is burning in the foreground.  `\",\"observations\" : [\n\n]\n\n}",
+      "frame_number": 560,
+      "offset_ms": 28000,
+      "image_width": 1280,
+      "image_height": 720,
+      "available_ram_bytes": 6704455680
+    }
+  ]
+}

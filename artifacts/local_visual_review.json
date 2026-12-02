@@ -1,0 +1,19 @@
+{
+  "status": "ACTUAL",
+  "reviewer": "Codex visual inspection; candidate review pending",
+  "labels_reused_from": "artifacts/vlm_visual_review.json",
+  "source": "artifacts/local_audit.json",
+  "method": "Reused the previously frozen main-scene labels. A caption must convey the main visible scene without materially unsupported details. The same clip and model were used. These are small, non-independent repeated observations.",
+  "aerial_results": [
+    {"frame_number": 0, "called": true, "caption_acceptable": false, "note": "The main scene is a grassy field, partial buildings and a picnic table. The person wearing a hat is unsupported."},
+    {"frame_number": 140, "called": true, "caption_acceptable": true, "note": "A shoreline building and water are visible. The class of water body is unverified."},
+    {"frame_number": 280, "called": true, "caption_acceptable": true, "note": "A building by a shoreline is visible. The class of water body is unverified."},
+    {"frame_number": 420, "called": false, "caption_acceptable": null, "note": "Motion blur. Live quality gate deferred analysis."},
+    {"frame_number": 560, "called": false, "caption_acceptable": null, "note": "Strong motion blur. Live quality gate deferred analysis."}
+  ],
+  "controlled_photo": {
+    "structured_obstruction_present_acceptable": true,
+    "caption_acceptable": false,
+    "note": "The photo shows a yellow physical boom across the road. The focused prompt yielded the correct structured obstruction and color but its caption was only PRESENT. The generic attempt failed schema validation. These attempts share one capture."
+  }
+}

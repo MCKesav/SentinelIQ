@@ -1,0 +1,1796 @@
+{
+  "status": "ACTUAL",
+  "generated_utc": "2026-12-02T23:32:47.603Z",
+  "methodology": {
+    "input_kind": "SIMULATED",
+    "command": [
+      "python",
+      "-m",
+      "scripts.benchmark"
+    ],
+    "case_data": "fixtures/challenge_inputs.json",
+    "independent_labels": "fixtures/challenge_truth.json",
+    "provenance": "Challenge fixtures are synthetic. The mixed-source case uses a deterministic mock VLM identifier and inference mode to exercise source eligibility.",
+    "seed": null,
+    "workdir": ".tmp/patrolbench-70fb8554e027",
+    "latest_observation": "Latest raw record; unknown counts as non-detection; one episode per positive record",
+    "quality_blind": "Same model and contracts with quality reset to 1.0; isolates the quality gate",
+    "evidence_contracts": "Unmodified observation memory, contracts and persisted episodes/alerts",
+    "claim_outcomes": "Each response-status rate uses all cases as denominator. The legacy abstention_rate field aliases non_supported_rate (INSUFFICIENT plus CONTRADICTED).",
+    "alerts": "The latest-observation baseline has no alert rules, so its alert metrics are not applicable. Quality-blind and evidence-contract modes run the same alert rules.",
+    "scalability": "One indexed SQLite transaction for prepared frame and observation rows, then repeated fixed Store.frames queries including retrieval verification; no VLM or event construction",
+    "clock": "perf_counter wall time; nearest-rank p95; DB byte size excludes temporary WAL"
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 189 Stepping 1, GenuineIntel",
+    "logical_processors": 8,
+    "python": "3.12.10",
+    "sqlite": "3.49.1",
+    "peak_working_set_bytes": 49577984
+  },
+  "comparisons": {
+    "latest_observation": {
+      "cases": 23,
+      "unsupported_claims": 14,
+      "unsupported_opportunities": 17,
+      "unsupported_claim_rate": 0.8235294117647058,
+      "supported_claims_issued": 20,
+      "correct_supported_claims": 6,
+      "supportable_claims": 6,
+      "supported_claim_recall": 1.0,
+      "claim_outcomes": {
+        "SUPPORTED": {
+          "count": 20,
+          "rate": 0.8695652173913043
+        },
+        "INSUFFICIENT": {
+          "count": 3,
+          "rate": 0.13043478260869565
+        },
+        "CONTRADICTED": {
+          "count": 0,
+          "rate": 0.0
+        }
+      },
+      "non_supported_claims": 3,
+      "non_supported_rate": 0.13043478260869565,
+      "abstention_rate": 0.13043478260869565,
+      "correct_states": 16,
+      "exact_state_accuracy": 0.6956521739130435,
+      "event_count_absolute_error": 18,
+      "event_count_mae": 0.782608695652174,
+      "alert_metrics_applicable": false,
+      "alert_true_positives": null,
+      "false_alerts": null,
+      "missed_alerts": null,
+      "alert_precision": null,
+      "alert_recall": null,
+      "alert_evidence_links": null,
+      "resolved_alert_evidence_links": null,
+      "alert_emission_ms": null
+    },
+    "quality_blind": {
+      "cases": 23,
+      "unsupported_claims": 2,
+      "unsupported_opportunities": 17,
+      "unsupported_claim_rate": 0.11764705882352941,
+      "supported_claims_issued": 8,
+      "correct_supported_claims": 6,
+      "supportable_claims": 6,
+      "supported_claim_recall": 1.0,
+      "claim_outcomes": {
+        "SUPPORTED": {
+          "count": 8,
+          "rate": 0.34782608695652173
+        },
+        "INSUFFICIENT": {
+          "count": 14,
+          "rate": 0.6086956521739131
+        },
+        "CONTRADICTED": {
+          "count": 1,
+          "rate": 0.043478260869565216
+        }
+      },
+      "non_supported_claims": 15,
+      "non_supported_rate": 0.6521739130434783,
+      "abstention_rate": 0.6521739130434783,
+      "correct_states": 22,
+      "exact_state_accuracy": 0.9565217391304348,
+      "event_count_absolute_error": 1,
+      "event_count_mae": 0.043478260869565216,
+      "alert_metrics_applicable": true,
+      "alert_true_positives": 2,
+      "false_alerts": 1,
+      "missed_alerts": 0,
+      "alert_precision": 0.6666666666666666,
+      "alert_recall": 1.0,
+      "alert_evidence_links": 8,
+      "resolved_alert_evidence_links": 8,
+      "alert_emission_ms": [
+        12.526499980594963,
+        1.549500011606142,
+        1.867699989816174
+      ]
+    },
+    "evidence_contracts": {
+      "cases": 23,
+      "unsupported_claims": 0,
+      "unsupported_opportunities": 17,
+      "unsupported_claim_rate": 0.0,
+      "supported_claims_issued": 6,
+      "correct_supported_claims": 6,
+      "supportable_claims": 6,
+      "supported_claim_recall": 1.0,
+      "claim_outcomes": {
+        "SUPPORTED": {
+          "count": 6,
+          "rate": 0.2608695652173913
+        },
+        "INSUFFICIENT": {
+          "count": 16,
+          "rate": 0.6956521739130435
+        },
+        "CONTRADICTED": {
+          "count": 1,
+          "rate": 0.043478260869565216
+        }
+      },
+      "non_supported_claims": 17,
+      "non_supported_rate": 0.7391304347826086,
+      "abstention_rate": 0.7391304347826086,
+      "correct_states": 23,
+      "exact_state_accuracy": 1.0,
+      "event_count_absolute_error": 0,
+      "event_count_mae": 0.0,
+      "alert_metrics_applicable": true,
+      "alert_true_positives": 2,
+      "false_alerts": 0,
+      "missed_alerts": 0,
+      "alert_precision": 1.0,
+      "alert_recall": 1.0,
+      "alert_evidence_links": 6,
+      "resolved_alert_evidence_links": 6,
+      "alert_emission_ms": [
+        2.0271999819669873,
+        1.8808000022545457
+      ]
+    }
+  },
+  "cases": {
+    "single_positive": {
+      "description": "One clear garage detection",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Positive detection in the observed view.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Positive detection in the observed view.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "clear_negative": {
+      "description": "Comparable clear follow-up reports a non-detection",
+      "expected": {
+        "state": "NOT_DETECTED",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Explicit negative in an adequately observed view.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Explicit negative in an adequately observed view.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "blurry_view": {
+      "description": "Blur invalidates a detector negative and leaves the previous confirmation intact",
+      "expected": {
+        "state": "UNKNOWN",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Explicit negative in an adequately observed view.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Observation quality is inadequate.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "view_shift": {
+      "description": "A side view omits the previously covered area",
+      "expected": {
+        "state": "UNKNOWN",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The negative observation covers a different viewpoint.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The negative observation covers a different viewpoint.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "dark_view": {
+      "description": "The image is too dark for a decisive classification",
+      "expected": {
+        "state": "UNKNOWN",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Frame has no decisive observation for this category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Observation quality is inadequate.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "late_telemetry": {
+      "description": "Detector result has no valid property-zone association",
+      "expected": {
+        "state": "UNKNOWN",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 0,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 0,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 0,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "opposing_reports": {
+      "description": "Two comparable decisive frames disagree within five seconds",
+      "expected": {
+        "state": "CONFLICTING",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "CONFLICTING",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Comparable observations disagree within the conflict window.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "CONFLICTING",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Comparable observations disagree within the conflict window.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "expired_memory": {
+      "description": "A sound historical capture is older than the current-state TTL",
+      "expected": {
+        "state": "STALE",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "STALE",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence falls outside the requested interval.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "STALE",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence falls outside the requested interval.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "followup_patrol": {
+      "description": "Comparable explicit positive and negative detections across patrols",
+      "expected": {
+        "state": "NOT_DETECTED",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "The comparable sampled views differ in detection state.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "The comparable sampled views differ in detection state.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "mixed_sources": {
+      "description": "A fixture and hypothetical model report cannot establish a comparable patrol change",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The cited observations have incompatible provenance.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The cited observations have incompatible provenance.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "wrong_zone": {
+      "description": "A genuine citation answers a different property zone",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            1
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "missing_evidence": {
+      "description": "Citation refers to a nonexistent observation",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "gate_dwell": {
+      "description": "Four uninterrupted gate captures in the local overnight review window",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": [
+          "GATE_DWELL"
+        ]
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 4,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Consecutive positive samples support the episode duration under the gap policy.",
+          "event_count": 1,
+          "alert_rules": [
+            "GATE_DWELL"
+          ],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 4,
+          "resolved_alert_evidence_links": 4,
+          "alert_emission_ms": [
+            12.526499980594963
+          ]
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Consecutive positive samples support the episode duration under the gap policy.",
+          "event_count": 1,
+          "alert_rules": [
+            "GATE_DWELL"
+          ],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 4,
+          "resolved_alert_evidence_links": 4,
+          "alert_emission_ms": [
+            2.0271999819669873
+          ]
+        }
+      }
+    },
+    "gate_missing_frame": {
+      "description": "A capture index gap interrupts an apparent 30-second gate stay",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 2,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 4,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Duration requires consecutive distinct indexed frames.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Duration requires consecutive distinct indexed frames.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "gate_omitted_unknown": {
+      "description": "A proposed duration bypasses an unjudgeable intervening frame",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 2,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 5,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            4,
+            5,
+            6
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Episode continuity is unresolved within the interval.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            3
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Episode continuity is unresolved within the interval.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            3
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "gate_daytime": {
+      "description": "Continuous gate activity outside the overnight review window",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 4,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Consecutive positive samples support the episode duration under the gap policy.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Consecutive positive samples support the episode duration under the gap policy.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "obstruction_confirmed": {
+      "description": "Three comparable driveway frames contain an obstruction",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "SUPPORTED",
+        "event_count": 1,
+        "alert_rules": [
+          "OBSTRUCTION"
+        ]
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 3,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Positive detection in the observed view.",
+          "event_count": 1,
+          "alert_rules": [
+            "OBSTRUCTION"
+          ],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 2,
+          "resolved_alert_evidence_links": 2,
+          "alert_emission_ms": [
+            1.549500011606142
+          ]
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Positive detection in the observed view.",
+          "event_count": 1,
+          "alert_rules": [
+            "OBSTRUCTION"
+          ],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 2,
+          "resolved_alert_evidence_links": 2,
+          "alert_emission_ms": [
+            1.8808000022545457
+          ]
+        }
+      }
+    },
+    "obstruction_quality_gap": {
+      "description": "A weak middle frame cannot confirm the otherwise visible object",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 2,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 3,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            3
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "claim_reason": "Consecutive positive samples support the episode duration under the gap policy.",
+          "event_count": 1,
+          "alert_rules": [
+            "OBSTRUCTION"
+          ],
+          "evidence_ids": [
+            1,
+            2,
+            3
+          ],
+          "alert_evidence_links": 2,
+          "resolved_alert_evidence_links": 2,
+          "alert_emission_ms": [
+            1.867699989816174
+          ]
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Observation quality is inadequate.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "retransmitted_capture": {
+      "description": "Two transport records refer to the same driveway frame",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "event_count": 2,
+          "alert_rules": null,
+          "evidence_ids": [],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Evidence is missing, malformed or outside the requested zone/category.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "view_change_during_episode": {
+      "description": "A positive scene continues visually in a different camera view",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 2,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 2,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The cited observations cover different viewpoints.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The cited observations cover different viewpoints.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "gate_time_gap_split": {
+      "description": "Consecutive frame numbers with a 15-second gap exceed the continuity bound",
+      "expected": {
+        "state": "PRESENT",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 2,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "PRESENT",
+          "claim_status": "SUPPORTED",
+          "event_count": 4,
+          "alert_rules": null,
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Capture spacing exceeds the continuity policy or is unordered.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "PRESENT",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "Capture spacing exceeds the continuity policy or is unordered.",
+          "event_count": 2,
+          "alert_rules": [],
+          "evidence_ids": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "contradicted_presence": {
+      "description": "A presence claim cites an adequate non-detection observation",
+      "expected": {
+        "state": "NOT_DETECTED",
+        "claim_status": "CONTRADICTED",
+        "event_count": 0,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "INSUFFICIENT",
+          "event_count": 0,
+          "alert_rules": null,
+          "evidence_ids": [],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "NOT_DETECTED",
+          "claim_status": "CONTRADICTED",
+          "claim_reason": "Cited observation reports the opposite detection state.",
+          "event_count": 0,
+          "alert_rules": [],
+          "evidence_ids": [
+            1
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "NOT_DETECTED",
+          "claim_status": "CONTRADICTED",
+          "claim_reason": "Cited observation reports the opposite detection state.",
+          "event_count": 0,
+          "alert_rules": [],
+          "evidence_ids": [
+            1
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    },
+    "conflicting_different_views": {
+      "description": "Opposing reports from different viewpoints within five seconds remain unknown",
+      "expected": {
+        "state": "UNKNOWN",
+        "claim_status": "INSUFFICIENT",
+        "event_count": 1,
+        "alert_rules": []
+      },
+      "results": {
+        "latest_observation": {
+          "state": "NOT_DETECTED",
+          "claim_status": "SUPPORTED",
+          "event_count": 1,
+          "alert_rules": null,
+          "evidence_ids": [
+            2
+          ],
+          "alert_emission_ms": null
+        },
+        "quality_blind": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The negative observation covers a different viewpoint.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        },
+        "evidence_contracts": {
+          "state": "UNKNOWN",
+          "claim_status": "INSUFFICIENT",
+          "claim_reason": "The negative observation covers a different viewpoint.",
+          "event_count": 1,
+          "alert_rules": [],
+          "evidence_ids": [
+            2
+          ],
+          "alert_evidence_links": 0,
+          "resolved_alert_evidence_links": 0,
+          "alert_emission_ms": []
+        }
+      }
+    }
+  },
+  "scalability": [
+    {
+      "rows": 1000,
+      "observation_rows": 1000,
+      "trials": 3,
+      "query_repeats_per_trial": 10,
+      "insert_median_ms": 9.459699998842552,
+      "insert_p95_ms": 10.09699999121949,
+      "insert_samples_ms": [
+        10.09699999121949,
+        9.250499977497384,
+        9.459699998842552
+      ],
+      "queries": {
+        "latest_mission": {
+          "median_ms": 1.2468500062823296,
+          "p95_ms": 2.1154000132810324,
+          "samples_ms": [
+            2.5659000093583018,
+            1.351700018858537,
+            1.2249999854248017,
+            1.2752000184264034,
+            1.2288000143598765,
+            1.3970000145491213,
+            1.4381000073626637,
+            1.2938999861944467,
+            1.2648999982047826,
+            1.368099998217076,
+            2.1154000132810324,
+            1.1193999962415546,
+            1.147200004197657,
+            1.0998000216204673,
+            1.2193000002298504,
+            1.1573000228963792,
+            1.205900014610961,
+            1.3671000197064131,
+            1.1464999988675117,
+            1.3075000024400651,
+            2.110100002028048,
+            1.2038999993819743,
+            1.2085000053048134,
+            1.1762999929487705,
+            1.767900015693158,
+            1.3315999822225422,
+            1.1433000036049634,
+            1.3927000109106302,
+            1.139500003773719,
+            1.1993999942205846
+          ]
+        },
+        "zone_time": {
+          "median_ms": 1.269150001462549,
+          "p95_ms": 1.5171999984886497,
+          "samples_ms": [
+            1.4288999955169857,
+            1.5171999984886497,
+            1.4631000231020153,
+            1.299499999731779,
+            1.2688999995589256,
+            1.3219999964348972,
+            1.3968999846838415,
+            1.2978000158909708,
+            1.2906000192742795,
+            1.2926000053994358,
+            1.3865999935660511,
+            1.1673999833874404,
+            1.207199995405972,
+            1.1946999875362962,
+            1.1944000143557787,
+            1.1787999828811735,
+            1.1728999961633235,
+            1.2094999838154763,
+            1.247100008185953,
+            1.2857000110670924,
+            1.5639000048395246,
+            1.1993999942205846,
+            1.1689999955706298,
+            1.1823000095319003,
+            1.2694000033661723,
+            1.2802999990526587,
+            1.200700004119426,
+            1.4699000166729093,
+            1.1807999981101602,
+            1.1697000009007752
+          ]
+        },
+        "category_time": {
+          "median_ms": 1.2596999877132475,
+          "p95_ms": 1.9007000082638115,
+          "samples_ms": [
+            1.4223000034689903,
+            1.395299972500652,
+            1.4181000005919486,
+            1.2665999820455909,
+            1.3066999963484704,
+            1.3086000108160079,
+            1.3808999792672694,
+            1.35859998408705,
+            1.3266000023577362,
+            1.3715999957639724,
+            1.197600009618327,
+            1.193900010548532,
+            1.1667000071611255,
+            1.1708999809343368,
+            1.1735000007320195,
+            1.2641999928746372,
+            1.1844999971799552,
+            1.2551999825518578,
+            1.3357999850995839,
+            1.167400012491271,
+            2.0238999859429896,
+            1.2135999859310687,
+            1.2426000030245632,
+            1.1922999983653426,
+            1.188600028399378,
+            1.2128000089433044,
+            1.9007000082638115,
+            1.3112000015098602,
+            1.213999988976866,
+            1.1823999811895192
+          ]
+        },
+        "evidence_lookup": {
+          "median_ms": 0.9590499976184219,
+          "p95_ms": 1.4248999941628426,
+          "samples_ms": [
+            1.1471000034362078,
+            1.0326999763492495,
+            0.9854999952949584,
+            0.9812999924179167,
+            1.151299977209419,
+            1.1898000084329396,
+            1.0554000036790967,
+            0.9699000220280141,
+            1.1616999981924891,
+            0.9529000089969486,
+            0.8763000078033656,
+            0.8796000038273633,
+            0.8671999967191368,
+            0.8675999997649342,
+            0.8557999972254038,
+            0.8614000107627362,
+            1.655799977015704,
+            1.1742999777197838,
+            1.072799990652129,
+            0.8841999806463718,
+            0.9931999957188964,
+            0.9234000172000378,
+            0.9422999864909798,
+            0.8885000133886933,
+            0.9527999791316688,
+            0.907299981918186,
+            1.4248999941628426,
+            0.9651999862398952,
+            0.8812000160105526,
+            0.8840999798849225
+          ]
+        }
+      },
+      "retrieval_correct": 120,
+      "retrieval_checks": 120,
+      "db_bytes": 499712
+    },
+    {
+      "rows": 10000,
+      "observation_rows": 10000,
+      "trials": 3,
+      "query_repeats_per_trial": 10,
+      "insert_median_ms": 63.763099984498695,
+      "insert_p95_ms": 64.91700001060963,
+      "insert_samples_ms": [
+        64.91700001060963,
+        61.7398000031244,
+        63.763099984498695
+      ],
+      "queries": {
+        "latest_mission": {
+          "median_ms": 1.2659500062000006,
+          "p95_ms": 2.4833999923430383,
+          "samples_ms": [
+            2.4833999923430383,
+            1.2306000280659646,
+            1.2026999902445823,
+            1.236799987964332,
+            1.2781000114046037,
+            1.203799998620525,
+            1.233500021044165,
+            1.2589000107254833,
+            1.2411999923642725,
+            1.2496999988798052,
+            2.362600003834814,
+            1.0813999979291111,
+            1.1610000219661742,
+            1.1449000157881528,
+            1.1273999989498407,
+            1.2826000165659934,
+            1.147200004197657,
+            1.3067999971099198,
+            1.244900020537898,
+            1.2117000005673617,
+            2.6008000131696463,
+            1.3952000008430332,
+            1.363499992294237,
+            1.4604000025428832,
+            1.273000001674518,
+            1.334500004304573,
+            2.2859000018797815,
+            1.365000003715977,
+            1.3737000117544085,
+            1.402800000505522
+          ]
+        },
+        "zone_time": {
+          "median_ms": 1.3413499982561916,
+          "p95_ms": 2.40759999724105,
+          "samples_ms": [
+            1.3805000053253025,
+            1.2369999894872308,
+            1.247400010470301,
+            2.1766000136267394,
+            1.341900002444163,
+            1.2354999780654907,
+            1.2382999993860722,
+            1.2282000097911805,
+            1.2455999967642128,
+            1.3746999902650714,
+            1.3361000164877623,
+            1.2312000035308301,
+            1.1613999959081411,
+            1.1606999905779958,
+            1.156799989985302,
+            2.063299994915724,
+            1.1565000168047845,
+            1.279499992961064,
+            2.4806000001262873,
+            1.2526999926194549,
+            1.5691999869886786,
+            1.3851999829057604,
+            1.3407999940682203,
+            1.5891000221017748,
+            1.4513999922201037,
+            1.3666000158991665,
+            2.40759999724105,
+            1.4916000072844326,
+            1.4451000024564564,
+            1.4124000153969973
+          ]
+        },
+        "category_time": {
+          "median_ms": 1.306050005950965,
+          "p95_ms": 1.7732999986037612,
+          "samples_ms": [
+            1.299199997447431,
+            1.2963000044692308,
+            1.274800015380606,
+            1.5513999969698489,
+            1.3413999986369163,
+            1.2765999999828637,
+            1.2585999793373048,
+            1.2827999889850616,
+            1.2632000143639743,
+            1.2333000195212662,
+            1.226599997607991,
+            1.193900010548532,
+            1.1821000080090016,
+            1.1574000236578286,
+            1.3903999933972955,
+            1.6087999974843115,
+            1.5699999930802733,
+            1.2182000209577382,
+            1.7829000134952366,
+            1.3501000066753477,
+            1.7732999986037612,
+            1.5198999899439514,
+            1.2658999767154455,
+            1.3042000064160675,
+            1.348000019788742,
+            1.4414000033866614,
+            1.4381000073626637,
+            1.3115000037942082,
+            1.3722000003326684,
+            1.3079000054858625
+          ]
+        },
+        "evidence_lookup": {
+          "median_ms": 1.0003500065067783,
+          "p95_ms": 1.1761999921873212,
+          "samples_ms": [
+            0.9669999999459833,
+            0.9773000201676041,
+            1.0147999855689704,
+            1.0712000075727701,
+            0.9649999847169966,
+            0.9355999936815351,
+            0.9990000107791275,
+            1.0235999943688512,
+            1.0022000060416758,
+            0.9302000107709318,
+            0.9240000217687339,
+            0.9101000032387674,
+            0.8500000112690032,
+            0.8645000052638352,
+            0.9883999882731587,
+            1.0017000022344291,
+            1.0197999945376068,
+            0.981399993179366,
+            0.972400011960417,
+            0.975500006461516,
+            1.0910999844782054,
+            1.035499997669831,
+            1.908999984152615,
+            1.0701999999582767,
+            1.1761999921873212,
+            1.1660000018309802,
+            1.049999991664663,
+            1.0831000108737499,
+            0.9901000012177974,
+            1.0409999813418835
+          ]
+        }
+      },
+      "retrieval_correct": 120,
+      "retrieval_checks": 120,
+      "db_bytes": 4624384
+    },
+    {
+      "rows": 50000,
+      "observation_rows": 50000,
+      "trials": 3,
+      "query_repeats_per_trial": 10,
+      "insert_median_ms": 335.67289999336936,
+      "insert_p95_ms": 349.09470001002774,
+      "insert_samples_ms": [
+        349.09470001002774,
+        333.1289000052493,
+        335.67289999336936
+      ],
+      "queries": {
+        "latest_mission": {
+          "median_ms": 1.2568999954964966,
+          "p95_ms": 2.947599976323545,
+          "samples_ms": [
+            2.947599976323545,
+            1.1867999855894595,
+            1.2287000135984272,
+            1.2428000045474619,
+            1.2610999983735383,
+            1.2036999978590757,
+            1.238999975612387,
+            1.1833000171463937,
+            1.3303000014275312,
+            1.2058000138495117,
+            3.1136000179685652,
+            1.198899990413338,
+            1.3688999752048403,
+            1.2562999909278005,
+            1.2575000000651926,
+            1.6200999962165952,
+            1.3260999985504895,
+            1.326500001596287,
+            1.359799993224442,
+            1.455900026485324,
+            2.747599995927885,
+            1.3457000022754073,
+            1.1637000134214759,
+            1.2608999968506396,
+            1.199499994982034,
+            1.1863999825436622,
+            1.19270000141114,
+            1.2829999905079603,
+            1.160199986770749,
+            1.2143000203650445
+          ]
+        },
+        "zone_time": {
+          "median_ms": 1.2605000083567575,
+          "p95_ms": 1.4365000242833048,
+          "samples_ms": [
+            1.3905999949201941,
+            1.2160999758634716,
+            1.2939000152982771,
+            1.218599994899705,
+            1.263700018171221,
+            1.353699975879863,
+            1.2234999740030617,
+            1.2395000085234642,
+            1.257299998542294,
+            1.2563999916892499,
+            1.4365000242833048,
+            1.3501000066753477,
+            1.4149999769870192,
+            1.2518999865278602,
+            1.3157000066712499,
+            1.42680000863038,
+            1.4273999840952456,
+            1.3333999959286302,
+            1.3201999827288091,
+            1.4578000118490309,
+            1.3399000163190067,
+            1.2954000267200172,
+            1.1888000008184463,
+            1.2567000230774283,
+            1.1578999983612448,
+            1.1894000053871423,
+            1.205900014610961,
+            1.2061999877914786,
+            1.2048999778926373,
+            1.2278000067453831
+          ]
+        },
+        "category_time": {
+          "median_ms": 1.2889499921584502,
+          "p95_ms": 1.4390999858733267,
+          "samples_ms": [
+            1.3876000011805445,
+            1.3414999993983656,
+            1.2623999791685492,
+            1.3134999899193645,
+            1.2617000029422343,
+            1.2835000234190375,
+            1.2631999852601439,
+            1.293699984671548,
+            1.299199997447431,
+            1.276700000744313,
+            1.347499986877665,
+            1.4390999858733267,
+            1.27859998610802,
+            1.3057000178378075,
+            1.2841999996453524,
+            1.4633999962825328,
+            1.314100023591891,
+            1.3003000058233738,
+            1.332600018940866,
+            1.400300010573119,
+            1.2996000004932284,
+            1.2746999855153263,
+            1.3885000080335885,
+            1.2556999863591045,
+            1.1943999852519482,
+            1.205300010042265,
+            1.2086000060662627,
+            1.264399994397536,
+            1.2519999872893095,
+            1.2169000110588968
+          ]
+        },
+        "evidence_lookup": {
+          "median_ms": 0.9960999886970967,
+          "p95_ms": 1.3835999998264015,
+          "samples_ms": [
+            0.9627999970689416,
+            1.0139999794773757,
+            1.0042999929282814,
+            0.9908000065479428,
+            0.9976000001188368,
+            0.999599986243993,
+            0.9711000020615757,
+            0.99559998488985,
+            0.9529000089969486,
+            1.0173000046052039,
+            0.9409000049345195,
+            1.1890999739989638,
+            1.055800006724894,
+            1.024700002744794,
+            1.0961000225506723,
+            1.3964000099804252,
+            1.0009999969042838,
+            1.0254000080749393,
+            0.9965999925043434,
+            0.971200002823025,
+            0.9200999920722097,
+            0.9876999829430133,
+            1.0139000078197569,
+            0.9762000117916614,
+            0.907299981918186,
+            0.9814000222831964,
+            1.3835999998264015,
+            0.9485999762546271,
+            0.89640001533553,
+            0.905399996554479
+          ]
+        }
+      },
+      "retrieval_correct": 120,
+      "retrieval_checks": 120,
+      "db_bytes": 23425024
+    }
+  ],
+  "real_vlm": {
+    "status": "ACTUAL",
+    "artifact": "artifacts/vlm_smoke.json",
+    "samples_attempted": 5,
+    "valid_structured_responses": 5
+  },
+  "wall_ms": 2854.698199982522
+}

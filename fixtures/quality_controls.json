@@ -1,0 +1,20 @@
+{
+  "design": "Pre-evaluation labels for a deterministic image-quality diagnostic. The variants share one original clear aerial sample; they are not independent scenes or an accuracy benchmark.",
+  "source_frame_number": 140,
+  "cases": {
+    "clear": {"adequate": true, "semantic_evidence": "Scene is visible; a small vehicle is not enough to infer a safety event."},
+    "motion_blur": {"adequate": false, "semantic_evidence": "Horizontal motion smears edges."},
+    "defocus": {"adequate": false, "semantic_evidence": "Strong defocus obscures edge detail."},
+    "low_brightness": {"adequate": false, "semantic_evidence": "Underexposure limits interpretation."},
+    "tiny_ambiguous_mark": {"adequate": true, "semantic_evidence": "Global image quality can pass without establishing the identity or state of a tiny subject."},
+    "insufficient_texture": {"adequate": false, "semantic_evidence": "A flat gray image provides no usable scene details."}
+  },
+  "controlled_photo": {
+     "title": "ClosedRoad.jpg",
+     "page": "https://commons.wikimedia.org/wiki/File:ClosedRoad.jpg",
+     "sha1": "32d8e558c48e54bfae5c8cea1e16b0ec2372afe0",
+     "author": "JohnM",
+     "license": "CC BY-SA 3.0",
+     "expected": "A physical boom spans the road. A single independent photograph can support one observation, never a temporal alert."
+  }
+}
