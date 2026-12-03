@@ -1,6 +1,6 @@
 # SentinelIQ technical report
 
-Candidate [add your name] · Narrated demo [add the verified private viewing link]
+Candidate Movva Chenna Kesav · Roll number 2023000452 · Narrated demo URL pending
 
 ## Abstract
 

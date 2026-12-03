@@ -14,6 +14,6 @@ Final audit began on 2026-12-03 at 04:53 IST. The application and evaluation wer
 
 Launch `./.venv/Scripts/python.exe -m uvicorn app.main:from_environment --factory --host 127.0.0.1 --port 8000`. See [README](README.md) for acquisition and reproduction.
 
-Local raw evidence is under `artifacts/`. The provisional recruiter deadline is unverified. The aerial data has no calibrated property mapping, and neither the visual sample nor the synthetic evaluation establishes production accuracy. Resource and scope ledgers are recorded locally. The verified Git checkpoint and archive digest, when produced, are recorded in the ignored `artifacts/local_checkpoint.json`.
+Local raw evidence is under `artifacts/`. The confirmed submission deadline is December 3, 2026, 12:11 PM IST. The aerial data has no calibrated property mapping, and neither the visual sample nor the synthetic evaluation establishes production accuracy. Resource and scope ledgers are recorded locally. The verified Git checkpoint and archive digest are recorded in the ignored `artifacts/local_checkpoint.json`.
 
 Next action is candidate review using [the walkthrough](docs/CANDIDATE_WALKTHROUGH.md), followed by [recording](docs/DEMO.md) and [manual submission](docs/SUBMISSION.md).
